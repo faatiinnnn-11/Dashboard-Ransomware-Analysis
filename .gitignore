@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+node_modules/
+dist/
+*.joblib
+backend/uploads/*.csv
+reports/generated/*
+!reports/generated/.gitkeep
+ml/models/*
+!ml/models/.gitkeep
+

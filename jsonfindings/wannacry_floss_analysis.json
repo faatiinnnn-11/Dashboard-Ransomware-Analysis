@@ -1,0 +1,93 @@
+{
+    "tool": "FLOSS",
+    "sample_name": "wannacry_sample.exe",
+    "analysis_type": "Static Analysis",
+    "summary": {
+        "identified_language": "unknown",
+        "static_strings": 43921,
+        "stack_strings": 1,
+        "tight_strings": 0,
+        "decoded_strings": 0
+    },
+    "important_findings": {
+        "possible_ransomware_family": [
+            "WANNACRY!",
+            "WnCry@2ol7",
+            ".wnry",
+            "msg/m_english.wnry",
+            "msg/m_chinese (simplified).wnry",
+            "msg/m_french.wnry",
+            "msg/m_german.wnry",
+            "msg/m_indonesian.wnry"
+        ],
+        "encryption_related_apis": [
+            "CryptGenKey",
+            "CryptEncrypt",
+            "CryptDecrypt",
+            "CryptImportKey",
+            "CryptAcquireContextA",
+            "Microsoft Enhanced RSA and AES Cryptographic Provider"
+        ],
+        "file_operation_apis": [
+            "CreateFileA",
+            "CreateFileW",
+            "ReadFile",
+            "WriteFile",
+            "DeleteFileW",
+            "MoveFileExW",
+            "MoveFileW",
+            "SetFileAttributesW",
+            "GetFileAttributesW"
+        ],
+        "process_and_execution_apis": [
+            "CreateProcessA",
+            "TerminateProcess",
+            "WaitForSingleObject",
+            "GetExitCodeProcess"
+        ],
+        "registry_related_apis": [
+            "RegCloseKey",
+            "RegQueryValueExA",
+            "RegSetValueExA",
+            "RegCreateKeyW"
+        ],
+        "service_related_apis": [
+            "CreateServiceA",
+            "StartServiceA",
+            "OpenServiceA",
+            "OpenSCManagerA",
+            "CloseServiceHandle"
+        ],
+        "network_related_libraries": [
+            "wsprintA",
+            "WS2_32.dll"
+        ],
+        "suspicious_commands": [
+            "cmd.exe /c \"%s\"",
+            "icacls . /grant Everyone:F /T /C /Q",
+            "attrib +h ."
+        ],
+        "mutex_or_lock_indicator": [
+            "Global\\MsWinZonesCacheCounterMutexA"
+        ],
+        "possible_targets": [
+            ".doc"
+        ]
+    },
+    "windows_compatibility": [
+        "Windows 10",
+        "Windows 8.1",
+        "Windows Vista",
+        "Windows 7"
+    ],
+    "observed_behaviors": [
+        "Possible file encryption activity",
+        "Possible ransomware note generation",
+        "Possible registry modification",
+        "Possible service creation for persistence",
+        "Possible hidden file/folder manipulation",
+        "Possible network communication capability"
+    ],
+    "risk_level": "High",
+    "conclusion": "The FLOSS output strongly indicates ransomware characteristics consistent with WannaCry behavior, including encryption functions, file manipulation APIs, ransomware extension references (.wnry), multilingual ransom note resources, service creation functions, and suspicious system commands."
+}

@@ -1,0 +1,4 @@
+{
+  "python.defaultInterpreterPath": "C:\\Ransomware_Analysis\\backend\\.venv\\Scripts\\python.exe",
+  "jupyter.notebookFileRoot": "${workspaceFolder}"
+}

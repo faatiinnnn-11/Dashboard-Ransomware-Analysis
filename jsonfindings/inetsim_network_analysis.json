@@ -1,0 +1,236 @@
+{
+  "analysis_metadata": {
+    "tool": "INetSim",
+    "source": "screenshots of /var/log/inetsim/service.log",
+    "analysis_date": "2026-05-08",
+    "environment": {
+      "remnux_ip": "192.168.174.128",
+      "victim_ip": "192.168.174.129",
+      "network_type": "isolated virtual lab"
+    },
+    "purpose": "Network behavior observation for ransomware/testbed analysis"
+  },
+  "summary": {
+    "overall_assessment": "The victim machine generated DNS, HTTP, and HTTPS traffic that was successfully captured by INetSim.",
+    "key_findings": [
+      "Victim host 192.168.174.129 queried multiple domains through INetSim DNS.",
+      "INetSim redirected queried domains to 192.168.174.128.",
+      "HTTP request to VirusTotal API endpoint was captured.",
+      "INetSim returned a fake/default HTTP response instead of allowing real internet access.",
+      "Multiple HTTPS connections failed during SSL negotiation, which is expected in INetSim when HTTPS interception/certificate trust is not configured.",
+      "Observed domains include virustotal.com, googleapis.com, microsoft.com, and skype.com related domains."
+    ],
+    "testbed_validation": {
+      "dns_capture_working": true,
+      "http_capture_working": true,
+      "https_connection_attempts_observed": true,
+      "internet_simulation_working": true,
+      "isolation_indicator": "Requests were redirected to INetSim IP 192.168.174.128 instead of real external servers."
+    }
+  },
+  "observed_hosts": {
+    "source_victim": {
+      "ip": "192.168.174.129",
+      "role": "Windows 11 / FLARE VM victim machine"
+    },
+    "destination_simulator": {
+      "ip": "192.168.174.128",
+      "role": "REMnux INetSim server"
+    }
+  },
+  "dns_events": [
+    {
+      "timestamp": "2026-05-08 03:50:03",
+      "service": "dns_53_tcp_udp",
+      "source_ip": "192.168.174.129",
+      "query_type": "A",
+      "query_class": "IN",
+      "domain": "www.virustotal.com",
+      "response": "www.virustotal.com 3600 IN A 192.168.174.128",
+      "status": 1,
+      "interpretation": "Victim requested VirusTotal domain; INetSim resolved it to the REMnux simulator IP."
+    },
+    {
+      "timestamp": "2026-05-08 03:50:18",
+      "service": "dns_53_tcp_udp",
+      "source_ip": "192.168.174.129",
+      "query_type": "A",
+      "query_class": "IN",
+      "domain": "update.googleapis.com",
+      "response": "update.googleapis.com 3600 IN A 192.168.174.128",
+      "status": 1,
+      "interpretation": "Victim attempted to resolve Google update service; INetSim redirected the domain to the simulator."
+    },
+    {
+      "timestamp": "2026-05-08 04:12:54",
+      "service": "dns_53_tcp_udp",
+      "source_ip": "192.168.174.129",
+      "query_type": "A",
+      "query_class": "IN",
+      "domain": "cs.dds.microsoft.com",
+      "response": "cs.dds.microsoft.com 3600 IN A 192.168.174.128",
+      "status": 1,
+      "interpretation": "Victim attempted to resolve Microsoft service domain; likely background Windows service traffic."
+    },
+    {
+      "timestamp": "2026-05-08 05:17:51",
+      "service": "dns_53_tcp_udp",
+      "source_ip": "192.168.174.129",
+      "query_type": "A",
+      "query_class": "IN",
+      "domain": "config.edge.skype.com",
+      "response": "config.edge.skype.com 3600 IN A 192.168.174.128",
+      "status": 1,
+      "interpretation": "Victim requested Skype/Edge configuration domain; likely background application or Windows telemetry traffic."
+    },
+    {
+      "timestamp": "2026-05-08 05:17:51",
+      "service": "dns_53_tcp_udp",
+      "source_ip": "192.168.174.129",
+      "query_type": "TYPE65",
+      "query_class": "IN",
+      "domain": "config.edge.skype.com",
+      "response": "Error: NOTIMP",
+      "status": 0,
+      "interpretation": "Client requested DNS HTTPS/SVCB-related record type. INetSim did not implement this query type."
+    }
+  ],
+  "http_events": [
+    {
+      "timestamp": "2026-05-08 03:50:03",
+      "service": "http_80_tcp",
+      "source_ip": "192.168.174.129",
+      "source_port": 18162,
+      "method": "GET",
+      "host": "www.virustotal.com",
+      "request_uri": "/vtapi/v2/file/report?apikey=9e4bcb9b8b0425059dd7a5d7585fdb2272c286763f9990dc1b60edef5cda2ab5&resource=84C82835A5D21BBCF75A61706D8AB549",
+      "user_agent": "Mozilla/5.0 (Windows; U; Windows NT 6.0; en-US)",
+      "connection": "Keep-Alive",
+      "response_status": "HTTP/1.1 200 OK",
+      "response_server": "INetSim HTTP Server",
+      "content_type": "text/html",
+      "content_length": 258,
+      "file_sent": "/var/lib/inetsim/http/fakefiles/sample.html",
+      "interpretation": "Victim attempted an HTTP GET request to VirusTotal file report API. INetSim returned a fake sample HTML file."
+    },
+    {
+      "timestamp": "2026-05-08 04:19:54",
+      "service": "http_80_tcp",
+      "source_ip": "192.168.174.129",
+      "source_port": 18213,
+      "method": "GET",
+      "host": "www.virustotal.com",
+      "request_uri": "/vtapi/v2/file/report?apikey=9e4bcb9b8b0425059dd7a5d7585fdb2272c286763f9990dc1b60edef5cda2ab5&resource=84C82835A5D21BBCF75A61706D8AB549",
+      "user_agent": "Mozilla/5.0 (Windows; U; Windows NT 6.0; en-US)",
+      "connection": "Keep-Alive",
+      "response_status": "HTTP/1.1 200 OK",
+      "response_server": "INetSim HTTP Server",
+      "file_sent": "/var/lib/inetsim/http/fakefiles/sample.html",
+      "interpretation": "Repeated VirusTotal API lookup request. This may indicate sample/tool behavior checking a file hash or report endpoint."
+    }
+  ],
+  "https_events": [
+    {
+      "timestamp_range": "2026-05-08 03:49:02 - 05:24:50",
+      "service": "https_443_tcp",
+      "source_ip": "192.168.174.129",
+      "observed_ports": [
+        18157,
+        18158,
+        18159,
+        18160,
+        18161,
+        18163,
+        18164,
+        18165,
+        18166,
+        18167,
+        18168,
+        18169,
+        18208,
+        18209,
+        18210,
+        18211,
+        18212,
+        29089,
+        29090,
+        29091,
+        29092,
+        29093,
+        29094,
+        29095,
+        29096,
+        29097
+      ],
+      "event_pattern": "connect -> SSL error or client sent no data -> disconnect",
+      "errors": [
+        "Error setting up SSL: SSL accept attempt failed",
+        "ssl3_read_bytes:sslv3 alert certificate unknown",
+        "Client sent no data"
+      ],
+      "interpretation": "The victim repeatedly attempted HTTPS connections, but SSL negotiation failed because INetSim was not trusted by the client or HTTPS interception was not fully configured."
+    }
+  ],
+  "indicators_observed": {
+    "domains": [
+      "www.virustotal.com",
+      "update.googleapis.com",
+      "cs.dds.microsoft.com",
+      "config.edge.skype.com"
+    ],
+    "urls": [
+      "http://www.virustotal.com/vtapi/v2/file/report?apikey=9e4bcb9b8b0425059dd7a5d7585fdb2272c286763f9990dc1b60edef5cda2ab5&resource=84C82835A5D21BBCF75A61706D8AB549"
+    ],
+    "hash_or_resource_values": [
+      "84C82835A5D21BBCF75A61706D8AB549"
+    ],
+    "api_keys_or_tokens_observed": [
+      "9e4bcb9b8b0425059dd7a5d7585fdb2272c286763f9990dc1b60edef5cda2ab5"
+    ],
+    "note": "API keys/tokens should be treated as sensitive indicators and redacted before public reporting."
+  },
+  "behavior_interpretation": [
+    {
+      "behavior": "DNS redirection",
+      "evidence": "Domains were resolved to 192.168.174.128.",
+      "impact": "Confirms INetSim DNS simulation is working and external traffic is contained."
+    },
+    {
+      "behavior": "HTTP external service lookup attempt",
+      "evidence": "GET request to /vtapi/v2/file/report on www.virustotal.com.",
+      "impact": "Shows the victim or sample attempted to contact a security scanning/reporting service endpoint."
+    },
+    {
+      "behavior": "HTTPS connection attempts",
+      "evidence": "Multiple https_443_tcp connect events followed by SSL errors.",
+      "impact": "Shows repeated encrypted outbound connection attempts; useful as network behavior evidence even though SSL content was not decoded."
+    },
+    {
+      "behavior": "Background Windows/application traffic",
+      "evidence": "Queries to update.googleapis.com, cs.dds.microsoft.com, and config.edge.skype.com.",
+      "impact": "These may be normal OS/application background traffic and should be separated from suspicious sample-specific traffic."
+    }
+  ],
+  "recommended_csv_fields": [
+    "timestamp",
+    "source_ip",
+    "destination_ip",
+    "protocol",
+    "service",
+    "domain",
+    "url",
+    "method",
+    "user_agent",
+    "response",
+    "status",
+    "interpretation",
+    "evidence_type"
+  ],
+  "next_steps": [
+    "Correlate timestamps with ProcMon, Regshot, Task Manager, and ransomware execution time.",
+    "Separate normal background traffic from traffic created after ransomware execution.",
+    "Redact API keys before including screenshots or JSON in reports.",
+    "Export INetSim report files from /var/log/inetsim/report for cleaner evidence.",
+    "Use Wireshark to verify DNS and HTTP packets between 192.168.174.129 and 192.168.174.128."
+  ]
+}

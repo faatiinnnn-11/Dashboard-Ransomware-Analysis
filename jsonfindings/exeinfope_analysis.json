@@ -1,0 +1,62 @@
+{
+  "tool": "Exeinfo PE",
+  "analysis_type": "Static Analysis",
+  "sample_name": "wannacry_sample.exe",
+  "results": [
+    {
+      "field": "Machine Type",
+      "value": "Intel I386",
+      "interpretation": "Executable is a 32-bit Windows application"
+    },
+    {
+      "field": "Magic Header",
+      "value": "010B PE32",
+      "interpretation": "Confirms PE32 executable format"
+    },
+    {
+      "field": "Import Table",
+      "value": "Present",
+      "interpretation": "Executable imports Windows API functions for system interaction"
+    },
+    {
+      "field": "Resource Section Size",
+      "value": "00349FA0",
+      "interpretation": "Large resource section detected"
+    },
+    {
+      "field": "Resource Percentage",
+      "value": "98% of exe",
+      "interpretation": "Resource section occupies most of the executable and may contain embedded payloads or archives"
+    },
+    {
+      "field": "Digital Signature",
+      "value": "Not Signed",
+      "interpretation": "Publisher authenticity cannot be verified"
+    },
+    {
+      "field": "Debugger Info",
+      "value": "None",
+      "interpretation": "Debug information removed, possibly to hinder reverse engineering"
+    },
+    {
+      "field": "File Size",
+      "value": "3.32 MB",
+      "interpretation": "Relatively large executable size"
+    },
+    {
+      "field": "Export Table",
+      "value": "None",
+      "interpretation": "Executable does not export functions like a DLL"
+    },
+    {
+      "field": "Image Base",
+      "value": "00400000",
+      "interpretation": "Default memory loading address for Windows PE executables"
+    },
+    {
+      "field": "Operating System Version",
+      "value": "Win NT 4.0",
+      "interpretation": "Executable configured for compatibility with older Windows systems"
+    }
+  ]
+}

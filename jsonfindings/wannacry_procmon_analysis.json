@@ -1,0 +1,142 @@
+{
+    "sample_information": {
+        "process_name": "wannacry_sample.exe",
+        "pid": 7948,
+        "start_time": "16:45:52.0709600",
+        "operation": "Process Start",
+        "result": "SUCCESS",
+        "parent_pid": 4540,
+        "execution_path": "C:\\Users\\testf\\Desktop\\Malware_Analysis\\Evidence\\Sample\\wannacry_sample.exe"
+    },
+    "environment_details": {
+        "computer_name": "FYP-T",
+        "username": "testf",
+        "vm_name": "FLARE-VM",
+        "os": "Windows_NT",
+        "system_root": "C:\\WINDOWS",
+        "temp_directory": "C:\\Users\\testf\\AppData\\Local\\Temp",
+        "processor": "Intel64 Family 6 Model 140 Stepping 1",
+        "number_of_processors": 2
+    },
+    "observed_behaviors": [
+        {
+            "timestamp": "16:45:52.1266158",
+            "operation": "Load Image",
+            "path": "C:\\Users\\testf\\Desktop\\Malware_Analysis\\Evidence\\Sample\\wannacry_sample.exe",
+            "result": "SUCCESS",
+            "details": "Image Base: 0x400000, Image Size: 0x35a000"
+        },
+        {
+            "timestamp": "16:45:52.1266627",
+            "operation": "Load Image",
+            "path": "C:\\Windows\\System32\\ntdll.dll",
+            "result": "SUCCESS"
+        },
+        {
+            "timestamp": "16:45:52.1267047",
+            "operation": "Load Image",
+            "path": "C:\\Windows\\SysWOW64\\ntdll.dll",
+            "result": "SUCCESS"
+        },
+        {
+            "timestamp": "16:45:52.1268243",
+            "operation": "CreateFile",
+            "path": "C:\\Windows\\Prefetch\\WANNACRY_SAMPLE.EXE-FBDF497.pf",
+            "result": "NAME NOT FOUND"
+        },
+        {
+            "timestamp": "16:45:52.1270661",
+            "operation": "RegOpenKey",
+            "path": "HKLM\\System\\CurrentControlSet\\Control\\Nls\\CodePage",
+            "result": "SUCCESS"
+        },
+        {
+            "timestamp": "16:45:52.127185",
+            "operation": "RegQueryValue",
+            "path": "HKLM\\System\\CurrentControlSet\\Control\\Nls\\CodePage\\ACP",
+            "result": "SUCCESS",
+            "details": "Data: 1252"
+        },
+        {
+            "timestamp": "16:45:52.1271922",
+            "operation": "RegQueryValue",
+            "path": "HKLM\\System\\CurrentControlSet\\Control\\Nls\\CodePage\\OEMCP",
+            "result": "SUCCESS",
+            "details": "Data: 850"
+        },
+        {
+            "timestamp": "16:45:52.1273463",
+            "operation": "RegQueryValue",
+            "path": "HKLM\\System\\CurrentControlSet\\Control\\Session Manager\\RaiseExceptionOnPossibleDeadlock",
+            "result": "NAME NOT FOUND"
+        },
+        {
+            "timestamp": "16:45:52.1274291",
+            "operation": "RegOpenKey",
+            "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options",
+            "result": "SUCCESS"
+        },
+        {
+            "timestamp": "16:45:52.127489",
+            "operation": "RegOpenKey",
+            "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\wannacry_sample.exe",
+            "result": "NAME NOT FOUND"
+        },
+        {
+            "timestamp": "16:45:52.1279189",
+            "operation": "CreateFile",
+            "path": "C:\\Windows",
+            "result": "SUCCESS"
+        },
+        {
+            "timestamp": "16:45:52.1303565",
+            "operation": "CreateFile",
+            "path": "C:\\Windows",
+            "result": "SUCCESS",
+            "details": "Desired Access: Read Attributes"
+        },
+        {
+            "timestamp": "16:45:52.1315073",
+            "operation": "RegSetInfoKey",
+            "path": "HKLM\\System\\CurrentControlSet\\Control\\Session Manager",
+            "result": "SUCCESS"
+        },
+        {
+            "timestamp": "16:45:52.1322019",
+            "operation": "CreateFile",
+            "path": "C:\\Users\\testf\\Desktop\\Malware_Analysis\\Evidence\\Sample",
+            "result": "SUCCESS"
+        },
+        {
+            "timestamp": "16:45:52.1341293",
+            "operation": "RegQueryValue",
+            "path": "HKLM\\System\\CurrentControlSet\\Control\\Terminal Server\\fTSUserEnabled",
+            "result": "SUCCESS",
+            "details": "Type: REG_DWORD, Data: 0"
+        },
+        {
+            "timestamp": "16:46:31.7561999",
+            "operation": "CreateFile",
+            "path": "C:\\Tools\\cygwin\\usr\\share\\locale\\gl\\LC_MESSAGES\\SDE9DB.tmp",
+            "result": "SUCCESS",
+            "details": "Temporary file created"
+        }
+    ],
+    "analysis_summary": {
+        "analysis_type": [
+            "Dynamic Analysis",
+            "Behavioral Monitoring"
+        ],
+        "tools_used": [
+            "Process Monitor (Procmon)"
+        ],
+        "key_findings": [
+            "Malware process successfully executed",
+            "System DLLs were loaded into memory",
+            "Registry keys related to system configuration were queried",
+            "Temporary files were created",
+            "File system and Windows directories were accessed",
+            "Behavior consistent with ransomware initialization activity"
+        ]
+    }
+}

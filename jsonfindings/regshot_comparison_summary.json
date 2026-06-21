@@ -1,0 +1,27 @@
+{
+    "tool": "Regshot",
+    "comparison_summary": {
+        "keys_deleted": 25,
+        "keys_added": 329,
+        "values_deleted": 78,
+        "values_added": 791,
+        "values_modified": 301,
+        "folders_deleted": 0,
+        "folders_added": 0,
+        "folders_attributes_changed": 0,
+        "files_deleted": 0,
+        "files_added": 0,
+        "files_attributes_modified": 0,
+        "total_changes": 1524
+    },
+    "analysis": {
+        "summary": "Registry modifications detected after ransomware execution.",
+        "possible_behaviors": [
+            "Persistence mechanism",
+            "Security setting modification",
+            "Startup registry changes",
+            "System configuration tampering",
+            "Malware configuration storage"
+        ]
+    }
+}

@@ -1,0 +1,12 @@
+{
+  "source_csv": "reports\\generated\\wannacry_behavior_features.csv",
+  "output_csv": "ml\\data\\synthetic\\wannacry_synthetic_pipeline_test.csv",
+  "variants_per_row": 20,
+  "random_state": 42,
+  "real_seed_rows": 1,
+  "output_rows": 21,
+  "label_distribution": {
+    "ransomware": 21
+  },
+  "warning": "Synthetic rows are for pipeline testing and dashboard demonstration only. They must not be reported as real malware observations or used as final model evidence."
+}
